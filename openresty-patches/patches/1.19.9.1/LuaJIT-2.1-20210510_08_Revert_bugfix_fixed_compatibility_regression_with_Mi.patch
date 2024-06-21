@@ -9,10 +9,10 @@ This reverts commit b882bdb6d65156249fd9119152826e2d1e0ab01c.
  src/x64/src/lj_str_hash_x64.h | 5 -----
  1 file changed, 5 deletions(-)
 
-diff --git a/bundle/LuaJIT-2.1-20210510/src/x64/src/lj_str_hash_x64.h b/bundle/LuaJIT-2.1-20210510/src/x64/src/lj_str_hash_x64.h
+diff --git a/LuaJIT-2.1-20210510/src/x64/src/lj_str_hash_x64.h b/LuaJIT-2.1-20210510/src/x64/src/lj_str_hash_x64.h
 index e6538953..8f6b8e1b 100644
---- a/bundle/LuaJIT-2.1-20210510/src/x64/src/lj_str_hash_x64.h
-+++ b/bundle/LuaJIT-2.1-20210510/src/x64/src/lj_str_hash_x64.h
+--- a/LuaJIT-2.1-20210510/src/x64/src/lj_str_hash_x64.h
++++ b/LuaJIT-2.1-20210510/src/x64/src/lj_str_hash_x64.h
 @@ -21,11 +21,6 @@
  #undef LJ_AINLINE
  #define LJ_AINLINE
