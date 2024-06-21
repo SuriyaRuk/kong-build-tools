@@ -27,10 +27,10 @@ This reverts commit 5bccde90b1808d1d456f52ae2aa8824487045111.
  delete mode 100644 src/x64/test/test_util.d
  delete mode 100644 src/x64/test/test_util.hpp
 
-diff --git a/bundle/LuaJIT-2.1-20210510/src/lj_str.c b/bundle/LuaJIT-2.1-20210510/src/lj_str.c
+diff --git a/LuaJIT-2.1-20210510/src/lj_str.c b/LuaJIT-2.1-20210510/src/lj_str.c
 index c0e2dfad..27de2c0d 100644
---- a/bundle/LuaJIT-2.1-20210510/src/lj_str.c
-+++ b/bundle/LuaJIT-2.1-20210510/src/lj_str.c
+--- a/LuaJIT-2.1-20210510/src/lj_str.c
++++ b/LuaJIT-2.1-20210510/src/lj_str.c
 @@ -12,7 +12,6 @@
  #include "lj_str.h"
  #include "lj_char.h"
@@ -58,10 +58,10 @@ index c0e2dfad..27de2c0d 100644
  /* Keyed dense ARX string hash. Linear time. */
  static LJ_NOINLINE StrHash hash_dense(uint64_t seed, StrHash h,
  				      const char *str, MSize len)
-diff --git a/bundle/LuaJIT-2.1-20210510/src/x64/Makefile b/bundle/LuaJIT-2.1-20210510/src/x64/Makefile
+diff --git a/LuaJIT-2.1-20210510/src/x64/Makefile b/LuaJIT-2.1-20210510/src/x64/Makefile
 deleted file mode 100644
 index 27277140..00000000
---- a/bundle/LuaJIT-2.1-20210510/src/x64/Makefile
+--- a/LuaJIT-2.1-20210510/src/x64/Makefile
 +++ /dev/null
 @@ -1,13 +0,0 @@
 -.PHONY: default test benchmark clean
@@ -77,10 +77,10 @@ index 27277140..00000000
 -
 -clean:
 -	$(MAKE) -C test clean
-diff --git a/bundle/LuaJIT-2.1-20210510/src/x64/src/lj_str_hash_x64.h b/bundle/LuaJIT-2.1-20210510/src/x64/src/lj_str_hash_x64.h
+diff --git a/LuaJIT-2.1-20210510/src/x64/src/lj_str_hash_x64.h b/LuaJIT-2.1-20210510/src/x64/src/lj_str_hash_x64.h
 deleted file mode 100644
 index 8f6b8e1b..00000000
---- a/bundle/LuaJIT-2.1-20210510/src/x64/src/lj_str_hash_x64.h
+--- a/LuaJIT-2.1-20210510/src/x64/src/lj_str_hash_x64.h
 +++ /dev/null
 @@ -1,282 +0,0 @@
 -/*
@@ -365,10 +365,10 @@ index 8f6b8e1b..00000000
 -#undef ARCH_HASH_DENSE
 -#endif
 -#endif /*_LJ_STR_HASH_X64_H_*/
-diff --git a/bundle/LuaJIT-2.1-20210510/src/x64/test/Makefile b/bundle/LuaJIT-2.1-20210510/src/x64/test/Makefile
+diff --git a/LuaJIT-2.1-20210510/src/x64/test/Makefile b/LuaJIT-2.1-20210510/src/x64/test/Makefile
 deleted file mode 100644
 index 4326ab3d..00000000
---- a/bundle/LuaJIT-2.1-20210510/src/x64/test/Makefile
+--- a/LuaJIT-2.1-20210510/src/x64/test/Makefile
 +++ /dev/null
 @@ -1,47 +0,0 @@
 -.PHONY: default test benchmark
@@ -418,10 +418,10 @@ index 4326ab3d..00000000
 -
 -clean:
 -	-rm -f *.o *.d dep*.txt $(BENCHMARK_PROGRAM) $(TEST_PROGRAM)
-diff --git a/bundle/LuaJIT-2.1-20210510/src/x64/test/benchmark.cxx b/bundle/LuaJIT-2.1-20210510/src/x64/test/benchmark.cxx
+diff --git a/LuaJIT-2.1-20210510/src/x64/test/benchmark.cxx b/LuaJIT-2.1-20210510/src/x64/test/benchmark.cxx
 deleted file mode 100644
 index ee247c1c..00000000
---- a/bundle/LuaJIT-2.1-20210510/src/x64/test/benchmark.cxx
+--- a/LuaJIT-2.1-20210510/src/x64/test/benchmark.cxx
 +++ /dev/null
 @@ -1,357 +0,0 @@
 -#include <sys/time.h> // for gettimeofday()
@@ -781,10 +781,10 @@ index ee247c1c..00000000
 -  benchmarkHashFunc();
 -  return 0;
 -}
-diff --git a/bundle/LuaJIT-2.1-20210510/src/x64/test/test.cpp b/bundle/LuaJIT-2.1-20210510/src/x64/test/test.cpp
+diff --git a/LuaJIT-2.1-20210510/src/x64/test/test.cpp b/LuaJIT-2.1-20210510/src/x64/test/test.cpp
 deleted file mode 100644
 index 75f34e9f..00000000
---- a/bundle/LuaJIT-2.1-20210510/src/x64/test/test.cpp
+--- a/LuaJIT-2.1-20210510/src/x64/test/test.cpp
 +++ /dev/null
 @@ -1,77 +0,0 @@
 -#include <stdint.h>
@@ -864,10 +864,10 @@ index 75f34e9f..00000000
 -
 -  return TestErrMsgMgr::noError() ? 0 : -1;
 -}
-diff --git a/bundle/LuaJIT-2.1-20210510/src/x64/test/test_str_comp.lua b/bundle/LuaJIT-2.1-20210510/src/x64/test/test_str_comp.lua
+diff --git a/LuaJIT-2.1-20210510/src/x64/test/test_str_comp.lua b/LuaJIT-2.1-20210510/src/x64/test/test_str_comp.lua
 deleted file mode 100644
 index 3a5c3e67..00000000
---- a/bundle/LuaJIT-2.1-20210510/src/x64/test/test_str_comp.lua
+--- a/LuaJIT-2.1-20210510/src/x64/test/test_str_comp.lua
 +++ /dev/null
 @@ -1,67 +0,0 @@
 ---[[
@@ -937,10 +937,10 @@ index 3a5c3e67..00000000
 -end
 -
 -os.exit(0)
-diff --git a/bundle/LuaJIT-2.1-20210510/src/x64/test/test_util.cxx b/bundle/LuaJIT-2.1-20210510/src/x64/test/test_util.cxx
+diff --git a/LuaJIT-2.1-20210510/src/x64/test/test_util.cxx b/LuaJIT-2.1-20210510/src/x64/test/test_util.cxx
 deleted file mode 100644
 index 34b7d675..00000000
---- a/bundle/LuaJIT-2.1-20210510/src/x64/test/test_util.cxx
+--- a/LuaJIT-2.1-20210510/src/x64/test/test_util.cxx
 +++ /dev/null
 @@ -1,21 +0,0 @@
 -#include <stdarg.h>
@@ -964,10 +964,10 @@ index 34b7d675..00000000
 -  fclose(devNull);
 -  va_end (args);
 -}
-diff --git a/bundle/LuaJIT-2.1-20210510/src/x64/test/test_util.d b/bundle/LuaJIT-2.1-20210510/src/x64/test/test_util.d
+diff --git a/LuaJIT-2.1-20210510/src/x64/test/test_util.d b/LuaJIT-2.1-20210510/src/x64/test/test_util.d
 deleted file mode 100644
 index e539432e..00000000
---- a/bundle/LuaJIT-2.1-20210510/src/x64/test/test_util.d
+--- a/LuaJIT-2.1-20210510/src/x64/test/test_util.d
 +++ /dev/null
 @@ -1,107 +0,0 @@
 -test_util.o: test_util.cxx /usr/include/stdc-predef.h \
@@ -1077,10 +1077,10 @@ index e539432e..00000000
 - /usr/include/c++/10/bits/stl_vector.h \
 - /usr/include/c++/10/bits/stl_bvector.h \
 - /usr/include/c++/10/bits/vector.tcc
-diff --git a/bundle/LuaJIT-2.1-20210510/src/x64/test/test_util.hpp b/bundle/LuaJIT-2.1-20210510/src/x64/test/test_util.hpp
+diff --git a/LuaJIT-2.1-20210510/src/x64/test/test_util.hpp b/LuaJIT-2.1-20210510/src/x64/test/test_util.hpp
 deleted file mode 100644
 index 6cc2ea2c..00000000
---- a/bundle/LuaJIT-2.1-20210510/src/x64/test/test_util.hpp
+--- a/LuaJIT-2.1-20210510/src/x64/test/test_util.hpp
 +++ /dev/null
 @@ -1,57 +0,0 @@
 -#ifndef _TEST_UTIL_HPP_
