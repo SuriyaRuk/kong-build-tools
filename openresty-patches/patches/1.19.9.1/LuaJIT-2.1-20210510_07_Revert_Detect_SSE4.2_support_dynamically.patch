@@ -19,10 +19,10 @@ This reverts commit 34b63ba83542cad8675f875c9aa849653ead378d.
  delete mode 100644 src/lj_init.c
  rename src/{lj_str_hash.c => x64/src/lj_str_hash_x64.h} (76%)
 
-diff --git a/bundle/LuaJIT-2.1-20210510/src/Makefile b/bundle/LuaJIT-2.1-20210510/src/Makefile
+diff --git a/LuaJIT-2.1-20210510/src/Makefile b/LuaJIT-2.1-20210510/src/Makefile
 index 287e4cd2..9fcf9316 100644
---- a/bundle/LuaJIT-2.1-20210510/src/Makefile
-+++ b/bundle/LuaJIT-2.1-20210510/src/Makefile
+--- a/LuaJIT-2.1-20210510/src/Makefile
++++ b/LuaJIT-2.1-20210510/src/Makefile
 @@ -512,16 +512,10 @@
  	  lj_ctype.o lj_cdata.o lj_cconv.o lj_ccall.o lj_ccallback.o \
  	  lj_carith.o lj_clib.o lj_cparse.o \
@@ -71,10 +71,10 @@ index 287e4cd2..9fcf9316 100644
  
  %.o: %.S
  	$(E) "ASM       $@"
-diff --git a/bundle/LuaJIT-2.1-20210510/src/lj_arch.h b/bundle/LuaJIT-2.1-20210510/src/lj_arch.h
+diff --git a/LuaJIT-2.1-20210510/src/lj_arch.h b/LuaJIT-2.1-20210510/src/lj_arch.h
 index 326c7148..1ea68032 100644
---- a/bundle/LuaJIT-2.1-20210510/src/lj_arch.h
-+++ b/bundle/LuaJIT-2.1-20210510/src/lj_arch.h
+--- a/LuaJIT-2.1-20210510/src/lj_arch.h
++++ b/LuaJIT-2.1-20210510/src/lj_arch.h
 @@ -209,10 +209,6 @@
  #define LJ_TARGET_GC64		1
  #endif
@@ -86,10 +86,10 @@ index 326c7148..1ea68032 100644
  #elif LUAJIT_TARGET == LUAJIT_ARCH_ARM
  
  #define LJ_ARCH_NAME		"arm"
-diff --git a/bundle/LuaJIT-2.1-20210510/src/lj_init.c b/bundle/LuaJIT-2.1-20210510/src/lj_init.c
+diff --git a/LuaJIT-2.1-20210510/src/lj_init.c b/LuaJIT-2.1-20210510/src/lj_init.c
 deleted file mode 100644
 index a6816e1e..00000000
---- a/bundle/LuaJIT-2.1-20210510/src/lj_init.c
+--- a/LuaJIT-2.1-20210510/src/lj_init.c
 +++ /dev/null
 @@ -1,69 +0,0 @@
 -#include <stdint.h>
@@ -161,10 +161,10 @@ index a6816e1e..00000000
 -  str_hash_init (flags);
 -}
 -#endif
-diff --git a/bundle/LuaJIT-2.1-20210510/src/lj_jit.h b/bundle/LuaJIT-2.1-20210510/src/lj_jit.h
+diff --git a/LuaJIT-2.1-20210510/src/lj_jit.h b/LuaJIT-2.1-20210510/src/lj_jit.h
 index 8993354f..c834d80a 100644
---- a/bundle/LuaJIT-2.1-20210510/src/lj_jit.h
-+++ b/bundle/LuaJIT-2.1-20210510/src/lj_jit.h
+--- a/LuaJIT-2.1-20210510/src/lj_jit.h
++++ b/LuaJIT-2.1-20210510/src/lj_jit.h
 @@ -22,7 +22,6 @@
  #define JIT_F_SSE3		(JIT_F_CPU << 0)
  #define JIT_F_SSE4_1		(JIT_F_CPU << 1)
@@ -173,10 +173,10 @@ index 8993354f..c834d80a 100644
  
  
  #define JIT_F_CPUSTRING		"\4SSE3\6SSE4.1\4BMI2"
-diff --git a/bundle/LuaJIT-2.1-20210510/src/lj_str.c b/bundle/LuaJIT-2.1-20210510/src/lj_str.c
+diff --git a/LuaJIT-2.1-20210510/src/lj_str.c b/LuaJIT-2.1-20210510/src/lj_str.c
 index d37f3b22..c0e2dfad 100644
---- a/bundle/LuaJIT-2.1-20210510/src/lj_str.c
-+++ b/bundle/LuaJIT-2.1-20210510/src/lj_str.c
+--- a/LuaJIT-2.1-20210510/src/lj_str.c
++++ b/LuaJIT-2.1-20210510/src/lj_str.c
 @@ -12,6 +12,7 @@
  #include "lj_str.h"
  #include "lj_char.h"
@@ -226,10 +226,10 @@ index d37f3b22..c0e2dfad 100644
  {
    StrHash b = lj_bswap(lj_rol(h ^ (StrHash)(seed >> 32), 4));
    if (len > 12) {
-diff --git a/bundle/LuaJIT-2.1-20210510/src/lj_str.h b/bundle/LuaJIT-2.1-20210510/src/lj_str.h
+diff --git a/LuaJIT-2.1-20210510/src/lj_str.h b/LuaJIT-2.1-20210510/src/lj_str.h
 index f7b9234b..28edb5a5 100644
---- a/bundle/LuaJIT-2.1-20210510/src/lj_str.h
-+++ b/bundle/LuaJIT-2.1-20210510/src/lj_str.h
+--- a/LuaJIT-2.1-20210510/src/lj_str.h
++++ b/LuaJIT-2.1-20210510/src/lj_str.h
 @@ -28,16 +28,4 @@ LJ_FUNC void LJ_FASTCALL lj_str_init(lua_State *L);
  #define lj_str_newlit(L, s)	(lj_str_new(L, "" s, sizeof(s)-1))
  #define lj_str_size(len)	(sizeof(GCstr) + (((len)+4) & ~(MSize)3))
@@ -247,22 +247,22 @@ index f7b9234b..28edb5a5 100644
 -#endif
 -
  #endif
-diff --git a/bundle/LuaJIT-2.1-20210510/src/ljamalg.c b/bundle/LuaJIT-2.1-20210510/src/ljamalg.c
+diff --git a/LuaJIT-2.1-20210510/src/ljamalg.c b/LuaJIT-2.1-20210510/src/ljamalg.c
 index 36ad2f6d..34922650 100644
---- a/bundle/LuaJIT-2.1-20210510/src/ljamalg.c
-+++ b/bundle/LuaJIT-2.1-20210510/src/ljamalg.c
+--- a/LuaJIT-2.1-20210510/src/ljamalg.c
++++ b/LuaJIT-2.1-20210510/src/ljamalg.c
 @@ -87,3 +87,4 @@
  #include "lib_ffi.c"
  #include "lib_kprof.c"
  #include "lib_init.c"
 +
-diff --git a/bundle/LuaJIT-2.1-20210510/src/lj_str_hash.c b/bundle/LuaJIT-2.1-20210510/src/x64/src/lj_str_hash_x64.h
+diff --git a/LuaJIT-2.1-20210510/src/lj_str_hash.c b/LuaJIT-2.1-20210510/src/x64/src/lj_str_hash_x64.h
 similarity index 76%
 rename from src/lj_str_hash.c
 rename to src/x64/src/lj_str_hash_x64.h
 index 0ee4b5f6..e6538953 100644
---- a/bundle/LuaJIT-2.1-20210510/src/lj_str_hash.c
-+++ b/bundle/LuaJIT-2.1-20210510/src/x64/src/lj_str_hash_x64.h
+--- a/LuaJIT-2.1-20210510/src/lj_str_hash.c
++++ b/LuaJIT-2.1-20210510/src/x64/src/lj_str_hash_x64.h
 @@ -5,48 +5,23 @@
   * to 128 bytes of given string.
   */
@@ -479,10 +479,10 @@ index 0ee4b5f6..e6538953 100644
 +#undef ARCH_HASH_DENSE
  #endif
 +#endif /*_LJ_STR_HASH_X64_H_*/
-diff --git a/bundle/LuaJIT-2.1-20210510/src/x64/test/benchmark.cxx b/bundle/LuaJIT-2.1-20210510/src/x64/test/benchmark.cxx
+diff --git a/LuaJIT-2.1-20210510/src/x64/test/benchmark.cxx b/LuaJIT-2.1-20210510/src/x64/test/benchmark.cxx
 index 1ea8fb6b..ee247c1c 100644
---- a/bundle/LuaJIT-2.1-20210510/src/x64/test/benchmark.cxx
-+++ b/bundle/LuaJIT-2.1-20210510/src/x64/test/benchmark.cxx
+--- a/LuaJIT-2.1-20210510/src/x64/test/benchmark.cxx
++++ b/LuaJIT-2.1-20210510/src/x64/test/benchmark.cxx
 @@ -1,10 +1,7 @@
  #include <sys/time.h> // for gettimeofday()
  extern "C" {
@@ -525,10 +525,10 @@ index 1ea8fb6b..ee247c1c 100644
  
      conflictWasSparse[h1 & mask]++;
      conflictIsSparse[h2 & mask]++;
-diff --git a/bundle/LuaJIT-2.1-20210510/src/x64/test/test.cpp b/bundle/LuaJIT-2.1-20210510/src/x64/test/test.cpp
+diff --git a/LuaJIT-2.1-20210510/src/x64/test/test.cpp b/LuaJIT-2.1-20210510/src/x64/test/test.cpp
 index 432c7bbb..75f34e9f 100644
---- a/bundle/LuaJIT-2.1-20210510/src/x64/test/test.cpp
-+++ b/bundle/LuaJIT-2.1-20210510/src/x64/test/test.cpp
+--- a/LuaJIT-2.1-20210510/src/x64/test/test.cpp
++++ b/LuaJIT-2.1-20210510/src/x64/test/test.cpp
 @@ -4,14 +4,10 @@
  #include <map>
  #define LUAJIT_SECURITY_STRHASH 1
