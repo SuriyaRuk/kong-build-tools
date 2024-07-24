@@ -432,8 +432,9 @@ main() {
 
         pushd lua-resty-lmdb
           git fetch
-          # Accept both tags, branches and SHAs
-          git reset --hard $RESTY_LMDB || git reset --hard origin/$RESTY_LMDB
+
+          git checkout $RESTY_LMDB
+          git submodule update --init --recursive
         popd
       popd
     fi
