@@ -8,7 +8,7 @@ The tools necessary to build, package and release Kong
 
 - Kong source
 - Docker
-- docker-compose
+- docker compose
 - Make
 
 All examples assume that Kong is a sibling directory of kong-build-tools and run from the kong-build-tools directory

@@ -362,8 +362,8 @@ setup-kong-source:
 	cp kong/.requirements kong/distribution/.requirements
 
 test-kong: kong-test-container
-	docker-compose up -d
-	bash -c 'healthy=$$(docker-compose ps | grep healthy | wc -l); while [[ "$$(( $$healthy ))" != "3" ]]; do docker-compose ps && sleep 5; done'
+	docker compose up -d
+	bash -c 'healthy=$$(docker compose ps | grep healthy | wc -l); while [[ "$$(( $$healthy ))" != "3" ]]; do docker compose ps && sleep 5; done'
 	docker exec kong /kong/.ci/run_tests.sh && $(MAKE) update-cache-images
 
 release-kong-docker-images: test
@@ -517,7 +517,7 @@ setup-tests: cleanup-tests
 ifneq ($(RESTY_IMAGE_BASE),src)
 	KONG_TEST_IMAGE_NAME=$(KONG_TEST_IMAGE_NAME) \
 	KONG_TEST_CONTAINER_NAME=$(KONG_TEST_CONTAINER_NAME) \
-		docker-compose -f test/kong-tests-compose.yaml up -d
+		docker compose -f test/kong-tests-compose.yaml up -d
 	while ! curl localhost:8001; do \
 		echo "Waiting for Kong to be ready..."; \
 		sleep 5; \
@@ -526,8 +526,8 @@ endif
 
 cleanup-tests:
 ifneq ($(RESTY_IMAGE_BASE),src)
-	docker-compose -f test/kong-tests-compose.yaml down
-	docker-compose -f test/kong-tests-compose.yaml rm -f
+	docker compose -f test/kong-tests-compose.yaml down
+	docker compose -f test/kong-tests-compose.yaml rm -f
 	docker stop user-validation-tests || true
 	docker rm user-validation-tests || true
 	docker volume prune -f
