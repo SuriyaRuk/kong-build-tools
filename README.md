@@ -1,4 +1,5 @@
 > :warning: This repository is no longer in use as of Kong Gateway 3.1 - Kong is now built by Bazel, see the [build/README.md](https://github.com/Kong/kong/blob/master/build/README.md) file.
+> (It is still partially used to run tests in the docker-kong repo though)
 
 # Kong Build Tools
 
