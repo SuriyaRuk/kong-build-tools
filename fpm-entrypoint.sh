@@ -53,7 +53,9 @@ fi
 
 FPM_PARAMS=""
 if [ "$PACKAGE_TYPE" == "deb" ]; then
-  FPM_PARAMS="-d libpcre3 -d perl -d zlib1g-dev"
+  # PCRE2 is statically linked into OpenResty (--with-pcre); no dynamic libpcre
+  # dependency is needed. libpcre3 (legacy PCRE1) is also gone from Ubuntu 26.04.
+  FPM_PARAMS="-d perl -d zlib1g-dev"
   OUTPUT_FILE_SUFFIX=".${RESTY_IMAGE_TAG}"
 elif [ "$PACKAGE_TYPE" == "rpm" ]; then
   FPM_PARAMS="-d pcre -d perl -d perl-Time-HiRes -d zlib -d zlib-devel"
