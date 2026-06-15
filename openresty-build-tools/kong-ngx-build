@@ -345,7 +345,7 @@ main() {
             notice "Downloading Kong/lua-resty-websocket $RESTY_WEBSOCKET"
             with_backoff curl -sSL \
               -o lua-resty-websocket.tar.gz \
-              "https://github.com/Kong/lua-resty-websocket/archive/refs/tags/${RESTY_WEBSOCKET}.tar.gz"
+              "https://github.com/Kong/lua-resty-websocket/archive/${RESTY_WEBSOCKET}.tar.gz"
             tar -xzf lua-resty-websocket.tar.gz \
               -C "lua-resty-websocket-${RESTY_WEBSOCKET}" \
               --strip-components 1
@@ -361,14 +361,26 @@ main() {
       PCRE_DOWNLOAD=$DOWNLOAD_CACHE/pcre-$PCRE_VER
       if [ ! -d $PCRE_DOWNLOAD ]; then
         warn "PCRE source not found, downloading..."
-        with_backoff curl -sSLO https://downloads.sourceforge.net/project/pcre/pcre/${PCRE_VER}/pcre-${PCRE_VER}.tar.gz
-        if [ ! -z ${PCRE_SHA+x} ]; then
-          echo "$PCRE_SHA pcre-${PCRE_VER}.tar.gz" | sha256sum -c -
+        if [[ "$PCRE_VER" =~ ^10\. ]]; then
+          with_backoff curl -sSLO https://github.com/PCRE2Project/pcre2/releases/download/pcre2-${PCRE_VER}/pcre2-${PCRE_VER}.tar.gz
+          if [ ! -z ${PCRE_SHA+x} ]; then
+            echo "$PCRE_SHA pcre2-${PCRE_VER}.tar.gz" | sha256sum -c -
+          else
+            notice "Downloaded: $(sha256sum "pcre2-${PCRE_VER}.tar.gz")"
+          fi
+          tar -xzf pcre2-${PCRE_VER}.tar.gz
+          ln -s pcre2-${PCRE_VER} pcre-${PCRE_VER}
+          ln -s pcre2-${PCRE_VER} pcre
         else
-          notice "Downloaded: $(sha256sum "pcre-${PCRE_VER}.tar.gz")"
+          with_backoff curl -sSLO https://downloads.sourceforge.net/project/pcre/pcre/${PCRE_VER}/pcre-${PCRE_VER}.tar.gz
+          if [ ! -z ${PCRE_SHA+x} ]; then
+            echo "$PCRE_SHA pcre-${PCRE_VER}.tar.gz" | sha256sum -c -
+          else
+            notice "Downloaded: $(sha256sum "pcre-${PCRE_VER}.tar.gz")"
+          fi
+          tar -xzf pcre-${PCRE_VER}.tar.gz
+          ln -s pcre-${PCRE_VER} pcre
         fi
-        tar -xzf pcre-${PCRE_VER}.tar.gz
-        ln -s pcre-${PCRE_VER} pcre
       fi
     fi
 
@@ -596,6 +608,7 @@ main() {
               "no-threads"
               "--prefix=$OPENSSL_PREFIX"
               "--openssldir=$OPENSSL_PREFIX"
+              "--libdir=lib"
             )
 
             if version_gte $OPENSSL_VER 1.1.0; then

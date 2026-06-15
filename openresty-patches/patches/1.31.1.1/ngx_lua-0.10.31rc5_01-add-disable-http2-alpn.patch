@@ -1,0 +1,10 @@
+--- a/ngx_lua-0.10.31rc5/src/ngx_http_lua_ssl.h
++++ b/ngx_lua-0.10.31rc5/src/ngx_http_lua_ssl.h
+@@ -48,6 +48,7 @@
+     unsigned                 entered_client_hello_handler:1;
+     unsigned                 entered_cert_handler:1;
+     unsigned                 entered_sess_fetch_handler:1;
++    unsigned                 disable_http2_alpn:1;
+ #if HAVE_LUA_PROXY_SSL
+     unsigned                 entered_proxy_ssl_cert_handler:1;
+     unsigned                 entered_proxy_ssl_verify_handler:1;

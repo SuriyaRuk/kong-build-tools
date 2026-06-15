@@ -230,7 +230,6 @@ else
 		echo $$GITHUB_TOKEN > github-token; \
 		docker pull --quiet $$(sed -ne 's;FROM \(.*$(PACKAGE_TYPE).*\) as.*;\1;p' dockerfiles/Dockerfile.openresty); \
 		$(DOCKER_COMMAND) -f dockerfiles/Dockerfile.openresty \
-		--secret id=github-token,src=github-token \
 		--build-arg RESTY_VERSION=$(RESTY_VERSION) \
 		--build-arg RESTY_LUAROCKS_VERSION=$(RESTY_LUAROCKS_VERSION) \
 		--build-arg KONG_OPENSSL_VERSION=$(KONG_OPENSSL_VERSION) \
@@ -320,10 +319,9 @@ actual-build-kong: setup-kong-source
 	touch id_rsa.private
 	$(CACHE_COMMAND) $(DOCKER_REPOSITORY):kong-$(PACKAGE_TYPE)-$(DOCKER_KONG_SUFFIX) || \
 	( $(MAKE) build-openresty && \
-	-rm github-token; \
-	echo $$GITHUB_TOKEN > github-token; \
+	rm -f github-token; \
+	echo $$GITHUB_TOKEN > github-token && \
 	$(DOCKER_COMMAND) -f dockerfiles/Dockerfile.kong \
-	--secret id=github-token,src=github-token \
 	--build-arg PACKAGE_TYPE=$(PACKAGE_TYPE) \
 	--build-arg DOCKER_REPOSITORY=$(DOCKER_REPOSITORY) \
 	--build-arg DOCKER_OPENRESTY_SUFFIX=$(DOCKER_OPENRESTY_SUFFIX) \

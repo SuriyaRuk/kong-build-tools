@@ -94,17 +94,12 @@ services:
       POSTGRES_USER: ${KONG_PG_USER:-kong}
     healthcheck:
       test: ["CMD", "pg_isready", "-U", "${KONG_PG_USER:-kong}"]
-      interval: 30s
-      timeout: 30s
-      retries: 3
-    restart: on-failure
-    stdin_open: true
-    tty: true
-    healthcheck:
-      test: ["CMD", "pg_isready", "-U", "${KONG_PG_USER:-kong}"]
       interval: 5s
       timeout: 10s
       retries: 10
+    restart: on-failure
+    stdin_open: true
+    tty: true
     networks:
       - kong-net
 

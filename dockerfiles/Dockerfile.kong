@@ -1,4 +1,3 @@
-# syntax = docker/dockerfile:1.2
 
 ARG PACKAGE_TYPE
 ARG DOCKER_OPENRESTY_SUFFIX
@@ -17,7 +16,7 @@ COPY kong /kong
 
 COPY kong/.requirements kong/distribution/ /distribution/
 WORKDIR /distribution
-RUN --mount=type=secret,id=github-token if [ -f "/distribution/post-install.sh" ] ; then export GITHUB_TOKEN=`cat /run/secrets/github-token` && ./post-install.sh; fi
+RUN if [ -f "/distribution/post-install.sh" ] ; then export GITHUB_TOKEN=`cat /run/secrets/github-token` && ./post-install.sh; fi
 
 WORKDIR /kong
 COPY openresty-build-tools/common.sh /common.sh
