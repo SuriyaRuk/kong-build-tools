@@ -1,0 +1,42 @@
+{
+  "changes_this_session": [],
+  "cwd": "/Users/suriyasiangsai/works/Bathnet/build-from-source/kong-build-tools-1.31.1.1",
+  "duration_minutes": 1,
+  "ended_at": "2026-06-15T03:26:42Z",
+  "event_seq": 4,
+  "fork_count": 0,
+  "git": {
+    "branch": "master",
+    "last_commit": "f23863f",
+    "uncommitted_changes": 0
+  },
+  "harness_mem": {
+    "healthy": false,
+    "last_checked": "2026-06-15T03:25:28Z",
+    "last_error": "daemon-unreachable"
+  },
+  "intent": "literal",
+  "last_event_id": "event-000004",
+  "memory_logged": true,
+  "orchestration": {
+    "max_state_retries": 3,
+    "retry_backoff_seconds": 10
+  },
+  "parent_session_id": null,
+  "plans": {
+    "completed_tasks": 0,
+    "exists": false,
+    "last_modified": 0,
+    "pending_tasks": 0,
+    "todo_tasks": 0,
+    "wip_tasks": 0
+  },
+  "project_name": "kong-build-tools-1.31.1.1",
+  "prompt_seq": 1,
+  "resume_token": "resume-1781493928980818000",
+  "session_id": "session-1781493928980784000",
+  "started_at": "2026-06-15T03:25:28Z",
+  "state": "stopped",
+  "state_version": 1,
+  "updated_at": "2026-06-15T03:26:35Z"
+}
